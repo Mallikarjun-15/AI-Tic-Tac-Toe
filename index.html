@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Play Tic-Tac-Toe against a smart AI utilizing the Minimax algorithm. Unbeatable hard difficulty, clean professional design, responsive layout.">
+    <title>Tic-Tac-Toe AI — Play Smart</title>
+    
+    <!-- Styling stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <div class="logo-wrapper">
+                <!-- Clean minimalist SVG Grid logo -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="9" y1="1" x2="9" y2="23"></line>
+                    <line x1="15" y1="1" x2="15" y2="23"></line>
+                    <line x1="1" y1="9" x2="23" y2="9"></line>
+                    <line x1="1" y1="15" x2="23" y2="15"></line>
+                </svg>
+            </div>
+            <h1>Tic-Tac-Toe AI</h1>
+            <p class="subtitle">Play Smart. Challenge the AI.</p>
+        </header>
+
+        <!-- Main Card Area -->
+        <main>
+            
+            <!-- 1. Game Setup Panel Card -->
+            <section id="setup-card" class="card">
+                <!-- Game Mode Group -->
+                <div class="setup-group">
+                    <label>Game Mode</label>
+                    <div class="selector-row">
+                        <button id="mode-pvp" class="selector-btn">👤 vs 👤 PvP</button>
+                        <button id="mode-pve" class="selector-btn active">👤 vs 🤖 PvE AI</button>
+                    </div>
+                </div>
+
+                <!-- Difficulty Level Group (Default visible since PvE is active on load) -->
+                <div id="difficulty-container" class="setup-group">
+                    <label>Difficulty</label>
+                    <div class="selector-row">
+                        <button id="diff-easy" class="selector-btn">Easy</button>
+                        <button id="diff-medium" class="selector-btn">Medium</button>
+                        <button id="diff-hard" class="selector-btn active">Hard (Minimax)</button>
+                    </div>
+                </div>
+
+                <!-- Player Symbol Choice -->
+                <div class="setup-group">
+                    <label>Your Symbol</label>
+                    <div class="selector-row">
+                        <button id="symbol-x" class="selector-btn active">X (First Move)</button>
+                        <button id="symbol-o" class="selector-btn">O</button>
+                    </div>
+                </div>
+
+                <!-- Start Game Button -->
+                <button id="start-btn" class="btn-primary">START GAME</button>
+            </section>
+
+            <!-- 2. Game Area Card (Contains Scoreboard, Board, and Status. Initially hidden) -->
+            <section id="game-area" class="card hidden">
+                
+                <!-- Sound Toggle Option Row -->
+                <div class="sound-bar">
+                    <button id="sound-toggle-btn" class="icon-btn" title="Mute Sound">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                </div>
+
+                <!-- Scoreboard -->
+                <div class="scoreboard">
+                    <div class="score-item">
+                        <span class="score-title">X Wins</span>
+                        <span id="score-x" class="score-val">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span id="score-o-label" class="score-title">AI Wins</span>
+                        <span id="score-o" class="score-val">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span class="score-title">Draws</span>
+                        <span id="score-draws" class="score-val">0</span>
+                    </div>
+                </div>
+
+                <!-- Game Board Grid -->
+                <div class="board-container">
+                    <div id="game-board" class="board">
+                        <button class="cell" data-index="0" aria-label="Cell 1"></button>
+                        <button class="cell" data-index="1" aria-label="Cell 2"></button>
+                        <button class="cell" data-index="2" aria-label="Cell 3"></button>
+                        <button class="cell" data-index="3" aria-label="Cell 4"></button>
+                        <button class="cell" data-index="4" aria-label="Cell 5"></button>
+                        <button class="cell" data-index="5" aria-label="Cell 6"></button>
+                        <button class="cell" data-index="6" aria-label="Cell 7"></button>
+                        <button class="cell" data-index="7" aria-label="Cell 8"></button>
+                        <button class="cell" data-index="8" aria-label="Cell 9"></button>
+                    </div>
+                </div>
+
+                <!-- Game Status Display -->
+                <div class="status-section">
+                    <span id="status-text" class="status-text">Your Turn</span>
+                </div>
+
+                <!-- Controls -->
+                <div class="controls-container">
+                    <button id="new-game-btn" class="btn-primary">New Game</button>
+                    <div class="selector-row">
+                        <button id="back-to-setup-btn" class="btn-secondary selector-btn">⚙️ Settings</button>
+                        <button id="reset-scores-btn" class="btn-secondary selector-btn btn-danger">Reset Scores</button>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Tic-Tac-Toe AI Game &copy; 2026. Made with ❤️. Fully compatible with GitHub Pages.</p>
+        </footer>
+
+    </div>
+
+    <!-- Scripts Loaded in Order of Dependencies -->
+    <script src="js/storage.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+
+</body>
+</html>
